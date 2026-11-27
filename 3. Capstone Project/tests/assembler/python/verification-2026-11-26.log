@@ -1,0 +1,15 @@
+Fresh assembler verification: 2026-11-26
+Generated outputs written to a temporary folder; repository .hack files were not overwritten.
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\sources\Add.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\Add.hack (6 instructions)
+COMPARE Add: PASS, 6 instruction words, line-by-line identical to C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\official\Add.hack
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\sources\Max.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\Max.hack (16 instructions)
+COMPARE Max: PASS, 16 instruction words, line-by-line identical to C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\official\Max.hack
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\sources\Rect.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\Rect.hack (25 instructions)
+COMPARE Rect: PASS, 25 instruction words, line-by-line identical to C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\official\Rect.hack
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\sources\Pong.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\Pong.hack (27483 instructions)
+COMPARE Pong: PASS, 27483 instruction words, line-by-line identical to C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\official-pong-canonical\Pong.hack
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\Box.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\Box.hack (64 instructions)
+COMPARE Box: PASS, 64 instruction words, line-by-line identical to C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\Box.hack
+Warning: duplicate label 'START' at source line 5; keeping its first definition.
+Assembled C:\me\code\NAND-to-Tetris_Ravi-_2501010129\3. Capstone Project\tests\assembler\sources\DuplicateLabels.asm -> C:\Users\LENOVO\AppData\Local\Temp\nand2tetris-logged-5527bb9b15fa426ca2a3182cfc4f91b2\DuplicateLabels.hack (4 instructions)
+Duplicate label check: PASS, warning includes START and source line 5.

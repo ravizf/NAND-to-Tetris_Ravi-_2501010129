@@ -1,0 +1,6 @@
+Independent comparison of simulator-generated Memory.out against official Memory.cmp.
+Run date: 2026-11-27
+Result: 68 of 68 output rows match exactly.
+Final row contains keyboard value 89 (Y).
+Limit: this is a file-to-file verification record, not the Hardware Simulator console log; Memory.final.log is empty and no process exit code was saved.
+Official Memory.tst status remains pending until the simulator success message is captured.

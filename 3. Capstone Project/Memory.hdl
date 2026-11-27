@@ -1,0 +1,25 @@
+/**
+ * Hack data memory map:
+ * 0..16383     RAM16K
+ * 16384..24575 Screen
+ * 24576        Keyboard (read-only)
+ * Screen and Keyboard are course-provided built-in chips.
+ */
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    // address[13..14] selects: RAM (00/01), Screen (10), Keyboard (11).
+    // The two RAM selections are combined; writes to Keyboard are ignored.
+    DMux4Way(in=load, sel=address[13..14],
+        a=ramLoad0, b=ramLoad1, c=screenLoad, d=null);
+    Or(a=ramLoad0, b=ramLoad1, out=ramLoad);
+
+    RAM16K(in=in, load=ramLoad, address=address[0..13], out=ramValue);
+    Screen(in=in, load=screenLoad, address=address[0..12], out=screenValue);
+    Keyboard(out=keyboardValue);
+
+    Mux4Way16(a=ramValue, b=ramValue, c=screenValue, d=keyboardValue,
+        sel=address[13..14], out=out);
+}

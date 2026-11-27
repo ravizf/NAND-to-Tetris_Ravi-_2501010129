@@ -1,0 +1,56 @@
+/**
+ * Hack CPU: executes one 16-bit Hack instruction per clock cycle.
+ * ARegister and DRegister are the course-provided chips.
+ */
+CHIP CPU {
+    IN inM[16], instruction[16], reset;
+    OUT outM[16], writeM, addressM[15], pc[15];
+
+    PARTS:
+    // A-instructions load their 15-bit value into A. A C-instruction
+    // loads the ALU result into A only when its A destination bit is set.
+    Mux16(a=instruction, b=aluOut, sel=instruction[15], out=aInput);
+    Not(in=instruction[15], out=isAInstruction);
+    And(a=instruction[15], b=instruction[5], out=loadAFromC);
+    Or(a=isAInstruction, b=loadAFromC, out=loadA);
+    ARegister(in=aInput, load=loadA, out=aValue, out[0..14]=addressM);
+
+    // The ALU's y input is A for a=0 and memory[A] for a=1.
+    Mux16(a=aValue, b=inM, sel=instruction[12], out=aluY);
+    And(a=instruction[15], b=instruction[4], out=loadD);
+    DRegister(in=aluOut, load=loadD, out=dValue);
+
+    // C-instruction bits 6..11 are the ALU control bits.
+    ALU(x=dValue, y=aluY,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9], ny=instruction[8],
+        f=instruction[7], no=instruction[6],
+        out=aluOut, out=outM, zr=isZero, ng=isNegative);
+
+    // A memory write occurs only for a C-instruction with destination M.
+    And(a=instruction[15], b=instruction[3], out=writeM);
+
+    // Decode the three-bit jump field. The A output is unused.
+    DMux8Way(in=instruction[15], sel=instruction[0..2],
+        a=null, b=requestJGT, c=requestJEQ, d=requestJGE,
+        e=requestJLT, f=requestJNE, g=requestJLE, h=requestJMP);
+
+    Not(in=isZero, out=notZero);
+    Not(in=isNegative, out=notNegative);
+    And(a=requestJGT, b=notNegative, out=positiveOrZero);
+    And(a=positiveOrZero, b=notZero, out=takeJGT);
+    And(a=requestJEQ, b=isZero, out=takeJEQ);
+    And(a=requestJGE, b=notNegative, out=takeJGE);
+    And(a=requestJLT, b=isNegative, out=takeJLT);
+    And(a=requestJNE, b=notZero, out=takeJNE);
+    Or(a=isNegative, b=isZero, out=negativeOrZero);
+    And(a=requestJLE, b=negativeOrZero, out=takeJLE);
+    Or8Way(in[0]=false, in[1]=takeJGT, in[2]=takeJEQ,
+        in[3]=takeJGE, in[4]=takeJLT, in[5]=takeJNE,
+        in[6]=takeJLE, in[7]=requestJMP, out=takeJump);
+
+    // A jump target is the current A value. Reset has priority inside PC.
+    Not(in=takeJump, out=incrementPC);
+    PC(in=aValue, load=takeJump, inc=incrementPC, reset=reset,
+        out[0..14]=pc);
+}

@@ -1,0 +1,13 @@
+/**
+ * Top-level Hack computer: instruction ROM, CPU, and memory-mapped data memory.
+ * ROM32K is the course-provided instruction-memory chip.
+ */
+CHIP Computer {
+    IN reset;
+
+    PARTS:
+    ROM32K(address=pc, out=instruction);
+    CPU(inM=memoryOut, instruction=instruction, reset=reset,
+        outM=memoryIn, writeM=writeM, addressM=address, pc=pc);
+    Memory(in=memoryIn, load=writeM, address=address, out=memoryOut);
+}

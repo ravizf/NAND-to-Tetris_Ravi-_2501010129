@@ -1,0 +1,1 @@
+Official Hardware Suite HackAssemblerMain; official Pong.asm required one equivalent canonical spelling correction (DM= to MD= on source line 141) because the official tool rejects DM as a destination token; output words=27483; Python output compared line-by-line=PASS; official process exit code=0
